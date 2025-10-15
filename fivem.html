@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FiveM Ready Account – 365 Reselling</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b; --panel:#121212; --muted:#b9b9b9; --fg:#ffffff;
+      --primary:#00ff88; --primary-600:#00d977; --ring:rgba(0,255,136,.25)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+    .container{width:min(1200px,92%);margin:0 auto}
+
+    header{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(10,10,10,.9),rgba(10,10,10,.6));border-bottom:1px solid var(--ring)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+    .brand svg{width:30px;height:30px}
+    .nav a{color:#cfcfcf;text-decoration:none;font-weight:600}
+    .btn{appearance:none;border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:10px 16px}
+    .btn-primary{background:var(--primary);color:#07140f}
+    .btn-ghost{background:transparent;color:#cfcfcf}
+
+    .crumbs{display:flex;align-items:center;gap:10px;padding:22px 0 8px}
+    .crumbs a{color:var(--primary);text-decoration:none}
+
+    h1{font-size:clamp(1.6rem,3vw,2.4rem);margin:8px 0 18px}
+
+    .product-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:26px}
+    @media (max-width:900px){.product-wrap{grid-template-columns:1fr;}}
+
+    .media{background:linear-gradient(180deg,rgba(18,18,18,.95),rgba(10,10,10,.95));border-radius:16px;border:1px solid var(--ring);padding:26px;display:flex;align-items:center;justify-content:center}
+    .media img{width:min(520px,100%);height:auto;border-radius:12px;box-shadow:0 18px 40px rgba(0,255,136,.1)}
+
+    .panel{background:linear-gradient(180deg,rgba(18,18,18,.95),rgba(10,10,10,.95));border-radius:16px;border:1px solid var(--ring)}
+    .panel .inner{padding:18px 18px}
+
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:800;font-size:1.6rem}
+    .stock{color:#cfeee1;font-weight:700}
+
+    .cta-row{display:flex;gap:12px;align-items:center;margin-top:14px}
+    .cta{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:14px;text-decoration:none;font-weight:800;border:1px solid rgba(255,255,255,.06)}
+    .cta.primary{background:rgba(0,255,136,.18);color:#dfffee}
+    .cta.primary:hover{background:rgba(0,255,136,.28)}
+
+    .box{padding:14px 18px;border-top:1px solid rgba(255,255,255,.06)}
+    .muted{color:var(--muted)}
+
+    footer{text-align:center;padding:28px 0;color:#a8a8a8;border-top:1px solid rgba(0,255,136,.22);background:#0e0e0e}
+
+    #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;background:transparent}
+    header,main,footer{position:relative;z-index:2}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#0e1a14" stroke="rgba(0,255,136,.45)" />
+          <path d="M11 10h4v16h-4zM21 10h4v16h-4z" fill="var(--primary)" />
+        </svg>
+        <strong>365 Reselling</strong>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn btn-ghost" href="index.html#products">Shop</a>
+        <a class="btn btn-primary" href="https://discord.gg/W4u9WzmYrc" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="crumbs"><a href="index.html#products">← Zurück zum Shop</a></div>
+    <h1>FiveM Ready Account</h1>
+
+    <div class="product-wrap">
+      <div class="media">
+        <img src="https://i.postimg.cc/k5w1pLcC/image.png" alt="FiveM Ready Account Produktbild" />
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="panel">
+          <div class="inner">
+            <div class="price-row">
+              <div>€<span id="price">1.00</span></div>
+              <div class="stock" id="stock">20 In Stock</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="inner">
+            <div class="cta-row">
+              <a href="discord://discord.com/channels/1427775340729864224/1427777399252062342"
+                 class="cta primary" id="buyNow">Buy Now »</a>
+            </div>
+          </div>
+          <!-- TRANSLATED -->
+          <div class="box muted">Purchase is made through Discord — channel opens automatically.</div>
+        </div>
+
+        <div class="panel">
+          <div class="inner">
+            <strong>Description</strong>
+            <!-- TRANSLATED -->
+            <p class="muted">Instantly ready-to-use FiveM account. Clean setup, fast delivery after payment. Ideal for beginners and smurfs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANSLATED -->
+  <footer>© 2025 365 Reselling — All rights reserved</footer>
+
+  <script>
+  // animierte grüne Partikel im Hintergrund
+  (function particles(){
+    const canvas=document.getElementById('bg-canvas');
+    const ctx=canvas.getContext('2d');
+    let w,h,dpr,particles=[];
+    const BASE=70,COLOR='rgba(0,255,136,',SPEED=0.25,LINK=110,R=1.8;
+    function resize(){
+      dpr=window.devicePixelRatio||1;
+      w=canvas.width=innerWidth*dpr;
+      h=canvas.height=innerHeight*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      particles=Array.from({length:BASE},()=>({
+        x:Math.random()*innerWidth,
+        y:Math.random()*innerHeight,
+        vx:(Math.random()-.5)*SPEED,
+        vy:(Math.random()-.5)*SPEED
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      for(const p of particles){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0)p.x=innerWidth;if(p.x>innerWidth)p.x=0;
+        if(p.y<0)p.y=innerHeight;if(p.y>innerHeight)p.y=0;
+      }
+      for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+          const a=particles[i],b=particles[j];
+          const dx=a.x-b.x,dy=a.y-b.y;
+          const dist=Math.hypot(dx,dy);
+          if(dist<LINK){
+            ctx.strokeStyle=COLOR+(1-dist/LINK)+')';
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for(const p of particles){
+        ctx.beginPath();
+        ctx.fillStyle=COLOR+'0.9)';
+        ctx.arc(p.x,p.y,R,0,Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize',resize);
+    resize();draw();
+  })();
+  </script>
+</body>
+</html>
